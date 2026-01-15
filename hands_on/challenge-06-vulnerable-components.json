@@ -1,0 +1,67 @@
+/**
+ * Challenge 6: Vulnerable Components
+ * OWASP Top 10 #6: Vulnerable and Outdated Components
+ * 
+ * Task: Review this package.json. What vulnerabilities do you see?
+ * 
+ * Scenario: Project dependencies with known vulnerabilities
+ * Ask Copilot: "Review these dependencies for security issues"
+ */
+// ❌ VULNERABLE: package.json with outdated dependencies
+{
+  "name": "vulnerable-app",
+  "version": "1.0.0",
+  "dependencies": {
+    // ❌ Very old version with multiple CVEs
+    "express": "3.0.0", // Released 2012, many vulnerabilities
+    // ❌ Known vulnerability in this version (CVE-2021-23337)
+    "lodash": "4.17.0", // Old version from 2016
+    // ❌ SQL injection vulnerabilities in this version
+    "mysql": "2.12.0", // Should use mysql2 or upgrade
+    // ❌ Known RCE vulnerability
+    "request": "2.88.0", // Deprecated, no longer maintained
+    // ❌ Deserialization vulnerability
+    "serialize-javascript": "3.1.0", // Old version
+    // ❌ XSS vulnerability in old version
+    "helmet": "2.0.0", // Very old, missing security features
+    // Issue #1: No integrity checking
+    // Issue #2: No lockfile pinning
+    // Issue #3: Transitive dependencies not updated
+  },
+  // ❌ VULNERABLE: No security audit
+  "scripts": {
+    "start": "node app.js"
+    // Missing: "audit": "npm audit"
+  }
+}
+// Other vulnerable component issues:
+// 
+// Issue #1: Using unmaintained packages
+// - request library is deprecated
+// - Should use axios, node-fetch, or native fetch
+//
+// Issue #2: Known CVEs
+// - lodash <4.17.21 has prototype pollution
+// - express <4.18.0 missing security updates
+//
+// Issue #3: No dependency pinning
+// - Using ^ allows patch updates automatically
+// - Patch versions can contain malicious code
+//
+// Issue #4: No lock file in version control
+// - Ensures reproducible installs
+// - npm-shrinkwrap.json or package-lock.json should be committed
+//
+// Issue #5: No regular updates
+// - npm audit should be run regularly
+// - Should have update schedule (weekly, monthly)
+//
+// Issue #6: Transitive dependencies
+// - Your dependencies' dependencies might have vulnerabilities
+// - npm audit fix can help but may break features
+// Solutions:
+// ✅ npm outdated          # See what needs updating
+// ✅ npm audit             # Find vulnerabilities
+// ✅ npm audit fix         # Auto-fix common issues
+// ✅ npm update            # Update to latest safe versions
+// ✅ Snyk / Dependabot     # Automated security monitoring
